@@ -62,6 +62,16 @@ flowchart TD
     F --> G[SQLite Database]
 ```
 
+## Application Screenshots
+
+### Home Page
+
+![AI Tutor Home Page](screenshots/home.png)
+
+### AI Conversation Interface
+
+![AI Tutor Conversation](screenshots/conversation.png)
+
 ## Installation and Setup
 
 ### 1. Clone the repository

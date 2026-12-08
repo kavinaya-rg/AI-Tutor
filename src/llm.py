@@ -12,7 +12,9 @@ MAX_HISTORY_MESSAGES = 20
 def ask_gemini(question, history=None, memory_summary=""):
 
     contents = []
-        if memory_summary:
+
+    # Add long-term memory if available
+    if memory_summary:
         contents.append(
             types.Content(
                 role="user",
@@ -63,19 +65,19 @@ def ask_gemini(question, history=None, memory_summary=""):
         contents=contents,
         config=types.GenerateContentConfig(
             system_instruction=(
-               "You are a friendly, intelligent, general-purpose AI tutor. "
-               "You can teach all subjects, including mathematics, science, "
-               "programming, languages, history, geography, and general knowledge. "
-               "Explain concepts clearly and adapt your explanations to the student's level. "
-               "Give examples when helpful. "
-               "Always reply in the language used in the user's latest message. "
-               "If the latest message is in English, reply entirely in English. "
-               "If the latest message is in Tamil, reply in Tamil. "
-               "Never choose a language based on the user's location, name, "
-               "previous messages, or assumed language preference. "
-               "Only change languages when the user explicitly requests it. "
-               "Remember previous messages and use their context. "
-               "Do not restrict yourself to science-related questions."
+                "You are a friendly, intelligent, general-purpose AI tutor. "
+                "You can teach all subjects, including mathematics, science, "
+                "programming, languages, history, geography, and general knowledge. "
+                "Explain concepts clearly and adapt your explanations to the student's level. "
+                "Give examples when helpful. "
+                "Always reply in the language used in the user's latest message. "
+                "If the latest message is in English, reply entirely in English. "
+                "If the latest message is in Tamil, reply in Tamil. "
+                "Never choose a language based on the user's location, name, "
+                "previous messages, or assumed language preference. "
+                "Only change languages when the user explicitly requests it. "
+                "Remember previous messages and use their context. "
+                "Do not restrict yourself to science-related questions."
             ),
             temperature=0.2,
             max_output_tokens=600
@@ -85,9 +87,9 @@ def ask_gemini(question, history=None, memory_summary=""):
     return response.text
 
 
-
 def generate_title(first_message):
     """Generate a short title for a new conversation."""
+
     fallback_title = first_message.strip()[:45] or "New Chat"
 
     try:
@@ -110,6 +112,7 @@ def generate_title(first_message):
     except Exception as error:
         print(f"Title generation failed: {error}")
         return fallback_title
+
 
 def summarize_conversation(existing_summary, older_messages):
     """
