@@ -45,7 +45,21 @@ AI-Tutor/
 ├── .gitignore
 └── README.md
 ```
+## System Architecture
 
+The following diagram illustrates the workflow of AI Tutor.
+
+```mermaid
+flowchart TD
+    A[User] --> B[Application Interface]
+    B --> C[LLM Integration]
+    C --> D[Google Gemini API]
+    D --> E[AI Generated Response]
+    E --> B
+    B --> F[Database Layer]
+    F --> G[SQLite Database]
+
+    
 ## Installation and Setup
 
 ### 1. Clone the repository
