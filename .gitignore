@@ -1,0 +1,18 @@
+# Python environment
+.venv/
+__pycache__/
+*.py[cod]
+
+# API secrets
+.env
+.streamlit/secrets.toml
+
+# Uploaded documents and generated data
+data/uploaded_pdfs/
+data/vector_store/
+
+# IDE files
+.vscode/
+
+# Local database
+*.db
