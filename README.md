@@ -1,3 +1,4 @@
+
 # AI Tutor
 
 An interactive AI-powered learning assistant designed to help students understand academic concepts through natural language conversations.
@@ -45,6 +46,7 @@ AI-Tutor/
 ├── .gitignore
 └── README.md
 ```
+
 ## System Architecture
 
 The following diagram illustrates the workflow of AI Tutor.
@@ -58,8 +60,8 @@ flowchart TD
     E --> B
     B --> F[Database Layer]
     F --> G[SQLite Database]
+```
 
-    
 ## Installation and Setup
 
 ### 1. Clone the repository
@@ -77,7 +79,7 @@ python -m venv .venv
 
 ### 3. Activate the environment
 
-Windows:
+**Windows:**
 
 ```bash
 .venv\Scripts\activate
